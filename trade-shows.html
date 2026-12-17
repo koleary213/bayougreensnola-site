@@ -114,6 +114,16 @@
     footer a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
     footer p + p { margin-top: 0.5rem; }
     .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 0.9rem; }
+    /* PUTTSKEE (deep green) */
+    #putt { background: var(--green-deep); }
+    #putt .puttskee-copy { max-width: 760px; margin: 0 auto 2.4rem; text-align: center; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
+    #putt .puttskee-copy strong { color: #fff; }
+    .putt-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1100px; margin: 0 auto; }
+    .putt-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 3px solid var(--gold); box-shadow: 0 14px 34px rgba(0,0,0,0.4); }
+    .putt-cta { text-align: center; margin-top: 2.4rem; }
+    .putt-cta p { margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-muted); }
+    @media (max-width: 800px) { .putt-photos { grid-template-columns: repeat(2, 1fr); } }
+
   </style>
 <!-- Google tag (Google Analytics) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W58SCQ67"></script>
@@ -198,6 +208,27 @@ document.addEventListener('click', function (e) {
     </div>
   </div>
 </section>
+<!-- PUTTSKEE -->
+<section id="putt">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Something Different For Your Booth</div>
+      <h2 class="section-title">Add <span>The PuttSkee</span> putting challenge</h2>
+      <div class="divider"></div>
+    </div>
+    <p class="puttskee-copy">A skee-ball-style putting game: players putt up the ramp and aim for the scoring rings, worth <strong>10 to 100 points</strong>. It is easy to understand at a glance and gives you a natural score to chase, whether you run a leaderboard or a prize for the top score. The PuttSkee is available as its own option, separate from the mini-golf holes. <strong>Ask us for a quote.</strong></p>
+    <div class="putt-photos">
+      <img src="puttskee-1.jpg" alt="The PuttSkee putting game with its ramp, scoring rings, and a tray of Bayou Greens golf balls" loading="lazy">
+      <img src="puttskee-2.jpg" alt="The PuttSkee putting game set up on a brick walkway, angled view" loading="lazy">
+      <img src="puttskee-3.jpg" alt="Close-up of The PuttSkee scoring board with rings worth 10 to 100 points" loading="lazy">
+      <img src="puttskee-4.jpg" alt="Six golf balls printed with the Bayou Greens NOLA logo in the ball return tray" loading="lazy">
+    </div>
+    <div class="putt-cta">
+      <a href="#quote" class="btn" id="puttskeeBtn">Ask for a PuttSkee quote</a>
+      <p>Tell us about your booth below and we will include it in your quote.</p>
+    </div>
+  </div>
+</section>
 <!-- QUOTE FORM -->
 <section id="quote">
   <div class="section-inner">
@@ -278,6 +309,7 @@ document.addEventListener('click', function (e) {
             <label><input type="checkbox" value="Logo on hole flags"> Logo on hole flags</label>
             <label><input type="checkbox" value="Custom-printed golf balls"> Custom-printed golf balls</label>
             <label><input type="checkbox" value="On-site attendant"> On-site attendant</label>
+            <label><input type="checkbox" value="The PuttSkee putting game (ask for a quote)"> The PuttSkee putting game <span class="opt">(ask for a quote)</span></label>
           </div>
         </div>
         <div class="form-group">
@@ -347,6 +379,14 @@ document.addEventListener('click', function (e) {
         alert('There was a problem sending your request. Please email hello@bayougreensnola.com directly.');
       });
   });
+
+  var pBtn = document.getElementById('puttskeeBtn');
+  if (pBtn) {
+    pBtn.addEventListener('click', function () {
+      var box = document.querySelector('#addonChecks input[value^="The PuttSkee"]');
+      if (box) { box.checked = true; }
+    });
+  }
 </script>
 
 </body>
