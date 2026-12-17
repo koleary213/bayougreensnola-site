@@ -131,6 +131,14 @@
     .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 0.9rem; }
     footer p + p { margin-top: 0.5rem; }
   </style>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W58SCQ67"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google tag -->
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -153,6 +161,9 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
   if (a && window.fbq) {
     fbq('track', 'Contact', { content_name: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email' });
+  }
+  if (a && window.gtag) {
+    gtag('event', 'contact', { method: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email' });
   }
 });
 </script>
@@ -285,7 +296,7 @@ document.addEventListener('click', function (e) {
   <p>Bayou Greens NOLA &middot; Custom portable mini-golf &middot; Greater New Orleans, LA</p>
   <p><a href="mailto:hello@bayougreensnola.com">hello@bayougreensnola.com</a> &middot; <a href="tel:+15046555726">504-655-5726</a> &middot; <a href="https://www.instagram.com/bayougreensnola/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/profile.php?id=61591350999682" target="_blank" rel="noopener">Facebook</a></p>
   <p>&copy; <span id="yr"></span> Bayou Greens NOLA. All rights reserved.</p>
-  <p style="font-size:0.8rem;opacity:0.8;">We use the Meta pixel to measure how our ads perform. It records page visits and quote requests.</p>
+  <p style="font-size:0.8rem;opacity:0.8;">We use the Meta pixel and Google Analytics to measure how our site and ads perform. They record page visits, quote requests, and phone and email clicks.</p>
 </footer>
 
 <script>
@@ -302,6 +313,7 @@ document.addEventListener('click', function (e) {
       .then(function (resp) {
         if (resp.ok) {
           if (window.fbq) { fbq('track', 'Lead'); }
+          if (window.gtag) { gtag('event', 'generate_lead'); }
           form.style.display = 'none';
           document.getElementById('formSuccess').style.display = 'block';
         } else {
