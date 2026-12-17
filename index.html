@@ -265,6 +265,14 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2125330182188649&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+  if (a && window.fbq) {
+    fbq('track', 'Contact', { content_name: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email' });
+  }
+});
+</script>
 </head>
 <body>
 

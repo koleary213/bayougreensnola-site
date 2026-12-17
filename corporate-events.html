@@ -120,6 +120,7 @@
     .form-submit { width: 100%; font-size: 1.05rem; margin-top: 0.4rem; background: var(--green); color: #fff; }
     .form-submit:hover { background: var(--green-alt); }
     .form-fine { margin-top: 1rem; text-align: center; font-size: 0.85rem; color: var(--ink-soft); }
+    .form-fine a { text-decoration: underline; text-underline-offset: 3px; }
     .form-success { display: none; text-align: center; padding: 2.4rem 0.5rem; }
     .form-success .fs-check { font-size: 2.6rem; color: var(--gold-dark); }
     .form-success h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--ink); margin: 0.6rem 0; }
@@ -147,6 +148,14 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2125330182188649&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+  if (a && window.fbq) {
+    fbq('track', 'Contact', { content_name: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email' });
+  }
+});
+</script>
 </head>
 <body>
 
@@ -258,7 +267,7 @@ src="https://www.facebook.com/tr?id=2125330182188649&ev=PageView&noscript=1"
         <div class="form-group"><label for="guests">About how many people?</label><input type="text" id="guests" name="guest_count"></div>
         <div class="form-group"><span class="lbl">Interested in <span class="opt">(optional)</span></span><div class="checks" id="extraChecks"><label><input type="checkbox" value="Logo on holes or flags"> Logo on holes or flags</label><label><input type="checkbox" value="Custom-printed golf balls"> Custom-printed golf balls</label></div></div>        <div class="form-group"><label for="message">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="Anything that would help us quote your event"></textarea></div>
         <button type="submit" class="btn form-submit">Send My Quote Request</button>
-        <p class="form-fine">We reply within 24 hours. Prefer to message us directly? hello@bayougreensnola.com or 504-655-5726.</p>
+        <p class="form-fine">We reply within 24 hours. Prefer to message us directly? hello@bayougreensnola.com or <a href="tel:+15046555726">504-655-5726</a>.</p>
       </form>
       <div class="form-success" id="formSuccess">
         <div class="fs-check">&#10003;</div>
@@ -278,7 +287,7 @@ src="https://www.facebook.com/tr?id=2125330182188649&ev=PageView&noscript=1"
     <a href="https://bayougreensnola.com/trade-shows.html">Trade Shows</a>
   </div>
   <p>Bayou Greens NOLA &middot; Custom portable mini-golf &middot; Greater New Orleans, LA</p>
-  <p><a href="mailto:hello@bayougreensnola.com">hello@bayougreensnola.com</a> &middot; 504-655-5726 &middot; <a href="https://www.instagram.com/bayougreensnola/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/profile.php?id=61591350999682" target="_blank" rel="noopener">Facebook</a></p>
+  <p><a href="mailto:hello@bayougreensnola.com">hello@bayougreensnola.com</a> &middot; <a href="tel:+15046555726">504-655-5726</a> &middot; <a href="https://www.instagram.com/bayougreensnola/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/profile.php?id=61591350999682" target="_blank" rel="noopener">Facebook</a></p>
   <p>&copy; <span id="yr"></span> Bayou Greens NOLA. All rights reserved.</p>
   <p style="font-size:0.8rem;opacity:0.8;">We use the Meta pixel to measure how our ads perform. It records page visits and quote requests.</p>
 </footer>
