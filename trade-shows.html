@@ -118,11 +118,11 @@
     #putt { background: var(--green-deep); }
     #putt .puttskee-copy { max-width: 760px; margin: 0 auto 2.4rem; text-align: center; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
     #putt .puttskee-copy strong { color: #fff; }
-    .putt-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1100px; margin: 0 auto; }
-    .putt-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 3px solid var(--gold); box-shadow: 0 14px 34px rgba(0,0,0,0.4); }
+    .putt-media { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 1000px; margin: 0 auto; }
+    .putt-media > * { width: 100%; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; border: 3px solid var(--gold); box-shadow: 0 14px 34px rgba(0,0,0,0.4); background: #0b2314; }
     .putt-cta { text-align: center; margin-top: 2.4rem; }
     .putt-cta p { margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-muted); }
-    @media (max-width: 800px) { .putt-photos { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 800px) { .putt-media { grid-template-columns: repeat(2, 1fr); } .putt-media video { grid-column: 1 / -1; width: min(70%, 340px); height: auto; justify-self: center; } .putt-media img { aspect-ratio: 3 / 4; } }
 
   </style>
 <!-- Google tag (Google Analytics) -->
@@ -217,9 +217,8 @@ document.addEventListener('click', function (e) {
       <div class="divider"></div>
     </div>
     <p class="puttskee-copy">A skee-ball-style putting game: players putt up the ramp and aim for the scoring rings, worth <strong>10 to 100 points</strong>. It is easy to understand at a glance and gives you a natural score to chase, whether you run a leaderboard or a prize for the top score. The PuttSkee is available as its own option, separate from the mini-golf holes. <strong>Ask us for a quote.</strong></p>
-    <div class="putt-photos">
-      <img src="puttskee-1.jpg" alt="The PuttSkee putting game with its ramp, scoring rings, and a tray of Bayou Greens golf balls" loading="lazy">
-      <img src="puttskee-2.jpg" alt="The PuttSkee putting game set up on a brick walkway, angled view" loading="lazy">
+    <div class="putt-media">
+      <video src="puttskee-demo.mp4" poster="puttskee-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of a ball putted up The PuttSkee ramp and dropping into a scoring hole"></video>
       <img src="puttskee-3.jpg" alt="Close-up of The PuttSkee scoring board with rings worth 10 to 100 points" loading="lazy">
       <img src="puttskee-4.jpg" alt="Six golf balls printed with the Bayou Greens NOLA logo in the ball return tray" loading="lazy">
     </div>
