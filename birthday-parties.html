@@ -86,6 +86,13 @@
     .why-list strong { color: var(--ink); font-family: 'Montserrat', sans-serif; font-weight: 800; }
     .why-list a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 800px) { .why-grid { grid-template-columns: 1fr; gap: 1.8rem; } .why-photo { max-width: 420px; margin: 0 auto; } }
+    .putt-card { max-width: 1000px; margin: 2.4rem auto 0; background: var(--paper); border: 1px solid var(--paper-line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 1.4rem 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
+    .putt-thumbs { display: flex; gap: 0.6rem; flex: none; }
+    .putt-thumbs img { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); }
+    .putt-card-text { flex: 1 1 260px; }
+    .putt-card-text h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--ink); font-size: 1.15rem; margin-bottom: 0.35rem; }
+    .putt-card-text p { color: var(--ink-soft); font-size: 0.95rem; }
+    .putt-card-text a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; }
 
     /* FAQ (dark) */
     #faq { background: var(--green-deep); }
@@ -216,6 +223,18 @@ document.addEventListener('click', function (e) {
         <li><strong>Make it personal.</strong> Add our Custom Package for personalized holes with names or colors, plus 2 dozen custom-printed golf balls.</li>
       </ul>
     </div>
+    <div class="putt-card">
+      <div class="putt-thumbs">
+        <img src="puttskee-game.jpg" alt="The PuttSkee putting game on a brick walkway" loading="lazy">
+        <img src="puttskee-4.jpg" alt="Bayou Greens NOLA logo golf balls in The PuttSkee ball return" loading="lazy">
+      </div>
+      <div class="putt-card-text">
+        <h3>Add The PuttSkee putting game</h3>
+        <p>A skee-ball-style putting game for the party: players putt up the ramp and aim for the scoring rings, worth 10 to 100 points. It is available as its own option, separate from the mini-golf holes. <strong>Ask us for a quote.</strong></p>
+        <p><a href="https://bayougreensnola.com/#puttskee-video">See it in action</a></p>
+      </div>
+      <a href="#quote" class="btn" id="puttskeeBtn">Ask for a PuttSkee quote</a>
+    </div>
   </div>
 </section>
 
@@ -275,7 +294,7 @@ document.addEventListener('click', function (e) {
           <div class="form-group"><label for="guests">About how many guests?</label><input type="text" id="guests" name="guest_count"></div>
           <div class="form-group"><label for="holes">Number of holes</label><select id="holes" name="holes"><option>Not sure, recommend for my party</option><option>3 holes (The Backyard)</option><option>6 holes (The Classic)</option><option>9 holes (The Grand)</option><option>Fully custom</option></select></div>
         </div>
-        <div class="form-group"><span class="lbl">Interested in <span class="opt">(optional)</span></span><div class="checks" id="extraChecks"><label><input type="checkbox" value="Personalized holes"> Personalized holes</label><label><input type="checkbox" value="Custom-printed golf balls"> Custom-printed golf balls</label></div></div>        <div class="form-group"><label for="message">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="Anything that would help us quote your event"></textarea></div>
+        <div class="form-group"><span class="lbl">Interested in <span class="opt">(optional)</span></span><div class="checks" id="extraChecks"><label><input type="checkbox" value="Personalized holes"> Personalized holes</label><label><input type="checkbox" value="Custom-printed golf balls"> Custom-printed golf balls</label><label><input type="checkbox" value="The PuttSkee putting game (ask for a quote)"> The PuttSkee putting game <span class="opt">(ask for a quote)</span></label></div></div>        <div class="form-group"><label for="message">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="Anything that would help us quote your event"></textarea></div>
         <button type="submit" class="btn form-submit">Send My Quote Request</button>
         <p class="form-fine">We reply within 24 hours. Prefer to message us directly? hello@bayougreensnola.com or <a href="tel:+15046555726">504-655-5726</a>.</p>
       </form>
@@ -329,6 +348,16 @@ document.addEventListener('click', function (e) {
         alert('There was a problem sending your request. Please email hello@bayougreensnola.com directly.');
       });
   });
+</script>
+
+<script>
+  var pBtn = document.getElementById('puttskeeBtn');
+  if (pBtn) {
+    pBtn.addEventListener('click', function () {
+      var box = document.querySelector('#extraChecks input[value^="The PuttSkee"]');
+      if (box) { box.checked = true; }
+    });
+  }
 </script>
 
 </body>
