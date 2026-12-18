@@ -168,6 +168,11 @@
     .addon-text h3 .tag { display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-bright); background: rgba(8,30,16,0.5); border: 1px solid rgba(201,168,76,0.4); padding: 0.2rem 0.55rem; border-radius: 3px; vertical-align: middle; margin-left: 0.5rem; }
     .addon-text p { color: var(--text-muted); font-size: 0.9rem; max-width: 560px; }
     .addon-price { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 2rem; color: var(--gold); white-space: nowrap; }
+    .addon-card.putt-card { justify-content: flex-start; }
+    .addon-thumb { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); flex: none; }
+    .addon-card.putt-card .addon-text { flex: 1 1 260px; }
+    .addon-link { display: inline-block; margin-top: 0.5rem; color: var(--gold-bright); font-size: 0.88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .addon-cta { text-align: center; }
 
     /* === FAQ === */
     #faq { background: var(--green-deep); }
@@ -444,6 +449,16 @@ document.addEventListener('click', function (e) {
         <p>Make it yours: <strong>personalized holes</strong> with your names, logo, or colors, plus <strong>2 dozen custom-printed golf balls</strong> for your guests to keep. Need more balls, or just the balls? Ask us. Please order early &mdash; custom printing requires advance lead time.</p>
       </div>
       <div class="addon-price"><span class="pre">Starting at</span>$200</div>
+    </div>
+
+    <div class="addon-card putt-card">
+      <img class="addon-thumb" src="puttskee-game.jpg" alt="The PuttSkee putting game set up on a brick walkway" loading="lazy">
+      <div class="addon-text">
+        <h3>The PuttSkee Putting Game <span class="tag">Add-On</span></h3>
+        <p>A skee-ball-style putting game: putt up the ramp and aim for the scoring rings, worth 10 to 100 points. A fun extra for parties, corporate events, and trade show booths, and available as its own option.</p>
+        <a class="addon-link" href="trade-shows.html#putt">See it in action</a>
+      </div>
+      <div class="addon-cta"><button class="btn" onclick="openModal()">Ask for a Quote</button></div>
     </div>
   </div>
 </section>
